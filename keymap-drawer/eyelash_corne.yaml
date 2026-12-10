@@ -1,5 +1,54 @@
 layout: {zmk_keyboard: eyelash_corne}
 layers:
+  QWERTY:
+  - $$mdi:keyboard-tab$$
+  - {t: '3', s: '#'}
+  - Q
+  - W
+  - E
+  - R
+  - $$mdi:apple-keyboard-shift$$
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - $$mdi:backspace-reverse-outline$$
+  - $$mdi:apple-keyboard-shift$$
+  - {t: '5', s: '%'}
+  - A
+  - S
+  - D
+  - F
+  - $$mdi:apple-keyboard-shift$$
+  - {t: '$$mdi:keyboard-return$$', type: enter}
+  - $$mdi:arrow-right-bold$$
+  - H
+  - J
+  - K
+  - L
+  - {t: ;, s: ':'}
+  - {t: '$$mdi:keyboard-return$$', type: enter}
+  - $$mdi:apple-keyboard-control$$
+  - {t: '6', s: ^}
+  - Z
+  - C
+  - V
+  - G
+  - N
+  - $$mdi:arrow-down-bold$$
+  - N
+  - M
+  - {t: ',', s: <}
+  - {t: ., s: '>'}
+  - {t: /, s: '?'}
+  - $$mdi:apple-keyboard-shift$$
+  - $$mdi:apple-keyboard-option$$
+  - $$mdi:keyboard-space$$
+  - $$mdi:keyboard-esc$$
+  - $$mdi:keyboard-space$$
+  - SYMBOL
+  - RIGHT WIN
   COLEMAK:
   - $$mdi:keyboard-esc$$
   - Q
@@ -15,19 +64,19 @@ layers:
   - {t: '-', s: _}
   - $$mdi:backspace-reverse-outline$$
   - $$mdi:keyboard-tab$$
-  - {t: A, h: '$$mdi:apple-keyboard-command$$'}
-  - {t: R, h: '$$mdi:apple-keyboard-option$$'}
-  - {t: S, h: '$$mdi:apple-keyboard-shift$$'}
-  - {t: T, h: '$$mdi:apple-keyboard-control$$'}
+  - A
+  - R
+  - S
+  - T
   - G
   - $$mdi:arrow-left-bold$$
   - {t: '$$mdi:keyboard-return$$', type: enter}
   - $$mdi:arrow-right-bold$$
   - M
-  - {t: N, h: '$$mdi:apple-keyboard-control$$'}
-  - {t: E, h: '$$mdi:apple-keyboard-shift$$'}
-  - {t: I, h: '$$mdi:apple-keyboard-option$$'}
-  - {t: O, h: RIGHT GUI}
+  - N
+  - E
+  - I
+  - O
   - {t: '$$mdi:keyboard-return$$', type: enter}
   - $$mdi:apple-keyboard-control$$
   - X
@@ -49,55 +98,6 @@ layers:
   - $$mdi:keyboard-space$$
   - SYMBOL
   - {t: RIGHT GUI, h: Fn}
-  QWERTY:
-  - $$mdi:keyboard-tab$$
-  - {t: '3', s: '#'}
-  - Q
-  - W
-  - E
-  - R
-  - '&td0'
-  - Y
-  - U
-  - I
-  - O
-  - P
-  - $$mdi:backspace-reverse-outline$$
-  - $$mdi:apple-keyboard-shift$$
-  - {t: '5', s: '%'}
-  - A
-  - S
-  - D
-  - F
-  - '&td0'
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - H
-  - J
-  - K
-  - L
-  - {t: ;, s: ':'}
-  - {t: '$$mdi:keyboard-return$$', type: enter}
-  - $$mdi:apple-keyboard-control$$
-  - {t: '6', s: ^}
-  - {t: Z, h: X}
-  - C
-  - V
-  - G
-  - N
-  - {t: '$$mdi:transfer$$', type: trans}
-  - N
-  - M
-  - {t: ',', s: <}
-  - {t: ., s: '>'}
-  - {t: /, s: '?'}
-  - $$mdi:apple-keyboard-shift$$
-  - $$mdi:apple-keyboard-option$$
-  - $$mdi:keyboard-space$$
-  - $$mdi:keyboard-esc$$
-  - $$mdi:keyboard-space$$
-  - SYMBOL
-  - RIGHT WIN
   NUMBER:
   - '~'
   - '&bl BL_INC'
@@ -161,7 +161,7 @@ layers:
   - (
   - )
   - {t: '$$mdi:backspace$$', type: backspace}
-  - {t: COLEMAK, h: toggle}
+  - {t: QWERTY, h: toggle}
   - $$mdi:bluetooth-off$$
   - $
   - '%'
@@ -176,7 +176,7 @@ layers:
   - {t: ']', s: '}'}
   - {t: \, s: '|'}
   - {t: '`', s: '~'}
-  - {t: QWERTY, h: toggle}
+  - {t: COLEMAK, h: toggle}
   - OUT USB
   - '!'
   - '@'
