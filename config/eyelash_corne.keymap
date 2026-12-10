@@ -58,10 +58,10 @@
         default_layer {
             display-name = "QWERTY";
             bindings = <
-&kp TAB    &kp Q  &kp W  &kp E     &kp R  &kp T                               &kp UP                &kp Y        &kp U  &kp I      &kp O    &kp P     &kp BSPC
-&kp LSHFT  &kp A  &kp S  &kp D     &kp F  &kp G                     &kp LEFT  &kp ENTER  &kp RIGHT  &kp H        &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
-&kp LCTRL  &kp Z  &kp X  &kp C     &kp V  &kp B        &kp SPACE              &kp DOWN              &kp N        &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp ESC
-                         &kp LGUI  &mo 1  &kp SPACE                                                 &kp ENTER    &mo 2  &kp RALT
+&kp ESC    &kp Q  &kp W  &kp E     &kp R  &kp T                               &kp UP                &kp Y        &kp U  &kp I      &kp O    &kp P     &kp DEL
+&kp TAB    &kp A  &kp S  &kp D     &kp F  &kp G                     &kp LEFT  &kp ENTER  &kp RIGHT  &kp H        &kp J  &kp K      &kp L    &kp SEMI  &kp ENTER
+&kp LCTRL  &kp Z  &kp X  &kp C     &kp V  &kp B        &kp SPACE              &kp DOWN              &kp N        &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp SQT
+                         &kp LSHFT &mo 1  &kp SPACE                                                 &kp BSPC     &mo 2  &kp LGUI
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -108,14 +108,15 @@
         // neighbours sit one column right of a normal keyboard, which keeps
         // Q E R F Z X C V in their usual places around WASD and frees the
         // outer column for 3, 4 and B. 1 and 2 are on the thumbs, G is on the
-        // encoder button. The right half falls through to QWERTY (Esc, M,
-        // Enter for chat). Enter with Fn + V, leave with the right outer thumb.
+        // encoder button. The right half falls through to QWERTY (M, Enter for
+        // chat) except the bottom right key, which is Esc here (it is the quote
+        // key on QWERTY). Enter with Fn + V, leave with the right outer thumb.
         valorant_layer {
             display-name = "VALORANT";
             bindings = <
 &kp N4  &kp TAB    &kp Q  &kp W  &kp E  &kp R                    &trans                    &trans  &trans  &trans  &trans  &trans  &trans
 &kp N3  &kp LSHFT  &kp A  &kp S  &kp D  &kp F            &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
-&kp B   &kp LCTRL  &kp Z  &kp X  &kp C  &kp V   &kp G            &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp B   &kp LCTRL  &kp Z  &kp X  &kp C  &kp V   &kp G            &trans                    &trans  &trans  &trans  &trans  &trans  &kp ESC
                           &kp N2 &kp N1 &kp SPACE                                          &trans  &trans  &tog 4
             >;
 

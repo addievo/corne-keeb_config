@@ -58,8 +58,9 @@ for _c in range(0x30, 0x3A):
 for _c in range(0x41, 0x5B):
     VK_NAMES[_c] = chr(_c)
 
-LEFT_VKS = {0x09, 0x20, 0x5B, 0x31, 0x32, 0x33, 0x34, 0x35} | {ord(c) for c in "QWERTASDFGZXCVB"}
-RIGHT_VKS = {0x08, 0x0D, 0x1B, 0x25, 0x26, 0x27, 0x28, 0xBA, 0xBC, 0xBE, 0xBF, 0xDE,
+# Esc is left on QWERTY but right on VALORANT, so it counts as neither.
+LEFT_VKS = {0x09, 0x20, 0x31, 0x32, 0x33, 0x34, 0x35} | {ord(c) for c in "QWERTASDFGZXCVB"}
+RIGHT_VKS = {0x08, 0x0D, 0x25, 0x26, 0x27, 0x28, 0x2E, 0x5B, 0xBA, 0xBC, 0xBE, 0xBF, 0xDE,
              0x30, 0x36, 0x37, 0x38, 0x39} | {ord(c) for c in "YUIOPHJKLNM"}
 
 
@@ -460,6 +461,8 @@ def analyze(path):
     state = {}  # (source, key) -> [press_t, repeats]
     last_release = {}
     chatter = []
+    short = []
+    typed = []
     long_holds = []
     presses = {}
     edges = []  # (t, source, side) for real edges only
@@ -483,13 +486,30 @@ def analyze(path):
             t_press, reps = state.pop(k)
             held = t - t_press
             if held < 0.008:
-                chatter.append(f"{k[1]} held only {held*1000:.1f} ms at t={t_press:.3f}s ({src})")
+                short.append((t_press, k[1], held, src))
             if held > 1.0:
                 long_holds.append((k[1], held, reps, t_press, src))
             last_release[k] = t
         edges.append((t, src, key_side(vk, make, e0)))
+    # A run of very short presses on different keys at a steady cadence is text typed
+    # by a macro or by software (one key per poll), not bounce. Isolated ones are chatter.
+    short.sort()
+    run = []
+    for item in short + [(float("inf"), "", 0.0, "")]:
+        if run and item[0] - run[-1][0] > 0.1:
+            if len(run) >= 4:
+                typed.append(f"{len(run)} keys from t={run[0][0]:.3f}s, one every "
+                             f"{(run[-1][0] - run[0][0]) / (len(run) - 1) * 1000:.1f} ms ({run[0][3]})")
+            else:
+                chatter += [f"{n} held only {h*1000:.1f} ms at t={tp:.3f}s ({s})" for tp, n, h, s in run]
+            run = []
+        run.append(item)
     for src, n in sorted(presses.items()):
         print(f"  key presses from {src}: {n}")
+    if typed:
+        print(f"  machine-typed bursts (macro or software typing, not chatter): {len(typed)}")
+        for b in typed[:10]:
+            print("    " + b)
     print(f"  chatter events: {len(chatter)}")
     for c in chatter[:30]:
         print("    " + c)
