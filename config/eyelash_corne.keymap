@@ -48,14 +48,9 @@
         };
     };
 
-   combos {
-        compatible = "zmk,combos";
-
-        softoff {
-            bindings = <&soft_off>;
-            key-positions = <1 15 29>;
-        };
-    };
+    // No combos on purpose: ZMK holds back every press on a combo key for up to
+    // timeout-ms (50 ms) while it waits for the rest of the combo. Soft off now
+    // lives on the Fn layer instead (Fn + left bottom outer key, hold 2 s).
 
     keymap {
         compatible = "zmk,keymap";
@@ -89,7 +84,7 @@
             bindings = <
 &trans  &kp EXCL      &kp AT        &kp HASH   &kp DLLR   &kp PRCNT                            &mmv MOVE_UP                     &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
 &trans  &bt BT_CLR    &mkp LCLK     &mkp MCLK  &mkp RCLK  &mkp MB4             &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
-&trans  &out OUT_USB  &out OUT_BLE  &none      &none      &mkp MB5   &trans                    &mmv MOVE_DOWN                   &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
+&trans  &out OUT_USB  &none         &none      &none      &mkp MB5   &trans                  &mmv MOVE_DOWN                   &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
                                     &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
             >;
 
@@ -101,8 +96,27 @@
             bindings = <
 &studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
 &kp CAPS        &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&soft_off       &sys_reset  &out OUT_BLE  &bootloader  &tog 4     &mkp MB5  &kp C_MUTE                 &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
+                                          &trans       &trans     &trans                                                                &trans       &trans     &trans
+            >;
+
+            sensor-bindings = <&rsr_vol &rsr_trans>;
+        };
+
+        // Valorant, left hand only. Every key is a plain &kp: no hold-taps,
+        // tap dances or combos, so nothing waits on a timer. WASD and its
+        // neighbours sit one column right of a normal keyboard, which keeps
+        // Q E R F Z X C V in their usual places around WASD and frees the
+        // outer column for 3, 4 and B. 1 and 2 are on the thumbs, G is on the
+        // encoder button. The right half falls through to QWERTY (Esc, M,
+        // Enter for chat). Enter with Fn + V, leave with the right outer thumb.
+        valorant_layer {
+            display-name = "VALORANT";
+            bindings = <
+&kp N4  &kp TAB    &kp Q  &kp W  &kp E  &kp R                    &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp N3  &kp LSHFT  &kp A  &kp S  &kp D  &kp F            &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&kp B   &kp LCTRL  &kp Z  &kp X  &kp C  &kp V   &kp G            &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                          &kp N2 &kp N1 &kp SPACE                                          &trans  &trans  &tog 4
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
